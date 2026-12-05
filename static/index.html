@@ -1,1 +1,29 @@
-
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>Brilla Website Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">B</div><div><b>BRILLA</b><small>WEBSITE STUDIO</small></div></div>
+      <nav><a class="active" href="#overview">Overview</a><a href="#projects">My projects</a><a href="#providers">Integrations</a><a href="#deploy">Deployment</a></nav>
+      <div class="sidebar-note"><span class="dot"></span> Modular workspace<br><small>Existing Brilla services remain isolated</small></div>
+    </aside>
+    <main>
+      <header><div><p class="eyebrow">BUILD · TEST · SHIP</p><h1>Website Studio</h1><p class="muted">สร้างเว็บไซต์ จัดการโปรเจกต์ และเตรียมเผยแพร่จากพื้นที่เดียว</p></div><span class="pill">MVP · SAFE MODE</span></header>
+      <section class="hero" id="overview"><div><p class="eyebrow light">YOUR CREATIVE CONTROL ROOM</p><h2>จากไอเดียสู่เว็บไซต์จริง</h2><p>จัดการโปรเจกต์และตรวจสอบผู้ให้บริการก่อนเริ่ม Deploy โดยไม่แตะต้องระบบ Brilla เดิม</p><a class="primary" href="#new-project">＋ สร้างโปรเจกต์</a></div><div class="hero-orb">✦</div></section>
+      <section class="stats"><article><small>Projects</small><strong id="project-count">0</strong><span>โปรเจกต์ใน Studio</span></article><article><small>Providers</small><strong>4</strong><span>เป้าหมายการ Deploy</span></article><article><small>Existing systems</small><strong>Protected</strong><span>ไม่แก้ไขระบบเดิม</span></article></section>
+      <section class="panel" id="new-project"><div class="section-head"><div><p class="eyebrow">START BUILDING</p><h3>สร้างโปรเจกต์ใหม่</h3></div></div>
+        <form id="project-form"><label>ชื่อเว็บไซต์<input name="name" required maxlength="80" placeholder="เช่น TPS Corporate Website"></label><div class="form-grid"><label>Framework<select name="framework"><option value="nextjs">Next.js</option><option value="react">React</option><option value="vite">Vite</option><option value="astro">Astro</option><option value="fastapi">FastAPI</option><option value="static">Static HTML</option></select></label><label>Deploy target<select name="target"><option value="vercel">Vercel</option><option value="railway">Railway</option><option value="render">Render</option></select></label></div><button class="primary" type="submit">สร้างโปรเจกต์ Draft</button><p class="hint" id="form-message">การสร้างโปรเจกต์ใน MVP นี้ยังไม่เผยแพร่เว็บไซต์หรือสร้างค่าใช้จ่ายบนคลาวด์</p></form>
+      </section>
+      <section class="panel" id="projects"><div class="section-head"><div><p class="eyebrow">WORKSPACE</p><h3>โปรเจกต์ของฉัน</h3></div><span class="muted" id="project-subtitle">ยังไม่มีโปรเจกต์</span></div><div id="project-list" class="empty">โปรเจกต์ที่สร้างจะแสดงที่นี่</div></section>
+      <section class="panel" id="providers"><div class="section-head"><div><p class="eyebrow">CONNECTION AUDIT</p><h3>สถานะการเชื่อมต่อ</h3></div><span class="pill">Read-only audit</span></div><div id="provider-list" class="providers"></div></section>
+      <section class="panel" id="deploy"><p class="eyebrow">RELEASE PIPELINE</p><h3>Deploy อย่างปลอดภัย</h3><div class="pipeline"><span>Source</span><i>→</i><span>Build & Test</span><i>→</i><span>Preview</span><i>→</i><span>Approval</span><i>→</i><span>Production</span></div><p class="hint">Production deployment จะยังไม่ทำงานจนกว่าจะเชื่อม Repository และผู้ให้บริการครบ พร้อมยืนยันเป้าหมายและ Credentials ผ่านช่องทางที่ปลอดภัย</p></section>
+      <footer>Brilla Website Studio · Independent module · v0.1.0</footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body></html>
