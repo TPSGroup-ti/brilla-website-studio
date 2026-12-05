@@ -27,7 +27,7 @@ def test_unknown_capability_fails_closed():
 
 def test_attempts_are_bounded():
     manager = AdapterManager(max_attempts=1)
-    manager.register(AdapterSpec("first", "x", lambda **kwargs: (_ for _ in ()).throw(TimeoutError())))
+    manager.register(AdapterSpec("first", "x", lambda **kwargs: (_ for _ in ()).throw(TimeoutError()), priority=1))
     manager.register(AdapterSpec("second", "x", lambda **kwargs: "ok", priority=2))
     with pytest.raises(RuntimeError):
         manager.execute("x")
@@ -39,7 +39,7 @@ def test_auth_errors_are_not_retried():
     def denied(**kwargs):
         calls.append(1)
         raise PermissionError("denied")
-    manager.register(AdapterSpec("primary", "x", denied))
+    manager.register(AdapterSpec("primary", "x", denied, priority=1))
     manager.register(AdapterSpec("backup", "x", lambda **kwargs: "should not run", priority=2))
     with pytest.raises(PermissionError):
         manager.execute("x")
