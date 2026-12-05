@@ -1,27 +1,41 @@
 # Brilla Website Studio
 
-Independent, modular MVP for creating and tracking website projects. It is intentionally isolated from existing Brilla, RAG, MCP Bridge, AGI244, Railway projects, and Supabase schemas.
+Independent, modular website-project studio. This repository is isolated from existing Brilla, RAG, MCP Bridge, AGI244, Railway projects, and Supabase schemas.
 
-## Current scope
+## Features
 
-- Responsive dashboard UI
+- Responsive Thai-language dashboard
 - Create and list draft website projects
-- Provider connection audit surface
-- Health endpoint (`/health`)
-- FastAPI backend and Docker packaging
-- Railway and Render deployment manifests
-- Deployment approval stages documented in the UI; no automatic production release is performed by this MVP
+- Deployment-provider readiness surface for Railway, Render, and Vercel
+- FastAPI backend with a health endpoint
+- Docker packaging and Railway / Render manifests
+- Deployment safety gates: production release requires explicit approval
+
+## Repository layout
+
+```text
+app/                 FastAPI backend and project registry
+static/              Dashboard HTML, CSS, and JavaScript
+tests/               Automated tests
+config/              Safe example configuration (no secrets)
+docs/                Installation, API, and deployment guides
+Dockerfile           Container build
+railway.json         Railway deployment configuration
+render.yaml          Render Blueprint configuration
+```
 
 ## Run locally
 
 ```bash
 python -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000`.
+On Windows PowerShell, activate with `.venv\\Scripts\\Activate.ps1`.
+
+Open http://127.0.0.1:8000. API docs are available at http://127.0.0.1:8000/docs.
 
 ## Test
 
@@ -29,18 +43,15 @@ Open `http://127.0.0.1:8000`.
 python -m unittest discover -s tests -v
 ```
 
-## Deployment readiness / blockers
+## Deployment
 
-- GitHub: repository and GitHub App installation were not visible in the current connected account. Connect/install the GitHub App and create or select a repository before enabling Git-based Railway/Render deployments.
-- Railway: an authenticated workspace exists, but this package is not attached to a new Railway project yet. Creating cloud resources may incur usage charges.
-- Render: workspace selection must be explicitly confirmed before inspecting or creating services.
-- Vercel: a team is connected but currently has no projects. A project can be created after source and target are confirmed.
-- Supabase: no schema or data is changed by this MVP. Use a new, isolated schema or separate project only after confirming requirements and pricing.
+The repository contains a Dockerfile plus Railway and Render configuration. Configure provider credentials in the hosting provider's environment-variable manager; never commit secrets. Deploy to a preview/non-production environment first, verify the UI and `/health`, and require explicit approval before production promotion.
 
-## Security
+Vercel can be connected to this repository as a Git project after selecting the intended Vercel team and build settings.
 
-- Do not commit `.env` files or secrets.
-- Store provider tokens only in the provider's encrypted environment-variable manager.
-- Never expose Supabase service-role / secret keys to browser code.
+## Isolation and security
+
+- This repository does not modify existing Brilla, Vela, MCP Bridge, AGI244, or Supabase resources.
+- Do not commit `.env`, API keys, access tokens, or service-role keys.
 - Keep preview, test, and production environments separate.
-- Require a verified preview and explicit production approval before release.
+- Do not expose backend credentials to browser code.
