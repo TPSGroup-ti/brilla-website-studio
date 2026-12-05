@@ -21,11 +21,11 @@ def require_api_key(authorization: str | None = Header(default=None)) -> None:
         raise HTTPException(status_code=401, detail="Invalid API credentials")
 
 
-def require_write_approval(x_buph_approval: str | None = Header(default=None)) -> None:
+def check_write_approval(token: str | None) -> None:
     expected = os.getenv("BUPH_WRITE_APPROVAL_KEY", "")
     if not expected:
         raise HTTPException(status_code=403, detail="Write operations are disabled")
-    if not x_buph_approval or not secrets.compare_digest(x_buph_approval, expected):
+    if not token or not secrets.compare_digest(token, expected):
         raise HTTPException(status_code=403, detail="Explicit write approval required")
 
 
@@ -51,7 +51,12 @@ def status() -> dict[str, Any]:
 
 
 @app.post("/v1/execute", dependencies=[Depends(require_api_key)])
-def execute(request: ExecuteRequest, approval: None = Depends(require_write_approval_if_needed)) -> dict[str, Any]:
+def execute(
+    request: ExecuteRequest,
+    x_buph_approval: str | None = Header(default=None),
+) -> dict[str, Any]:
+    if request.write:
+        check_write_approval(x_buph_approval)
     try:
         result = manager.execute(request.capability, write=request.write, **request.payload)
         return {"ok": True, "result": result}
@@ -61,11 +66,3 @@ def execute(request: ExecuteRequest, approval: None = Depends(require_write_appr
         raise HTTPException(status_code=404, detail=str(exc))
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
-
-
-def require_write_approval_if_needed(
-    request: ExecuteRequest,
-    x_buph_approval: str | None = Header(default=None),
-) -> None:
-    if request.write:
-        require_write_approval(x_buph_approval)
