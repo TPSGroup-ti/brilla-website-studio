@@ -27,3 +27,18 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Compile Python modules
         run: python -m compileall -q app tests
+
+      - name: Build Docker image
+        run: docker build -t brilla-website-studio:ci .
+      - name: Smoke-test container health endpoint
+        run: |
+          docker run -d --name brilla-studio-ci -p 8000:8000 brilla-website-studio:ci
+          trap 'docker rm -f brilla-studio-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs brilla-studio-ci
+          exit 1
